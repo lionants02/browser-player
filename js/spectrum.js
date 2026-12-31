@@ -1,5 +1,7 @@
 // Spectrum วาดบน canvas พื้นหลัง: ล่างขาว -> บนฟ้า/น้ำเงิน
 const FMIN = 20;
+const AXIS_H = 20;
+const TICKS = [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000];
 const FMAX = { 10: 20000, 20: 20000, 40: 22000, 80: 24000 };
 
 // แบ่งช่วงความถี่แบบ log scale
@@ -61,12 +63,14 @@ export class Spectrum {
     const c = this.canvas, g = this.ctx2d;
     const w = (c.width = c.clientWidth), h = (c.height = c.clientHeight);
     g.clearRect(0, 0, w, h);
+    this.drawAxis(g, w, h);
     if (!this.analyser || !this.source) return;
+    const top = h - AXIS_H;
     const data = new Uint8Array(this.analyser.frequencyBinCount);
     this.analyser.getByteFrequencyData(data);
     const binHz = this.ac.sampleRate / this.analyser.fftSize;
     const edges = bandEdges(this.bars);
-    const grad = g.createLinearGradient(0, h, 0, 0);
+    const grad = g.createLinearGradient(0, top, 0, 0);
     grad.addColorStop(0, '#ffffff');
     grad.addColorStop(0.5, '#4aa8ff');
     grad.addColorStop(1, '#0a2a9c');
@@ -77,8 +81,33 @@ export class Spectrum {
       const hi = Math.min(data.length, Math.max(lo + 1, Math.ceil(edges[i + 1] / binHz)));
       let m = 0;
       for (let k = lo; k < hi; k++) if (data[k] > m) m = data[k];
-      const bh = (m / 255) * h;
-      g.fillRect(i * bw + 1, h - bh, bw - 2, bh);
+      const bh = (m / 255) * top;
+      g.fillRect(i * bw + 1, top - bh, bw - 2, bh);
     }
+  }
+
+  // แกนความถี่ (Hz) ด้านล่าง ตำแหน่งตามช่วงแบ่งแบบ log เดียวกับแท่ง
+  drawAxis(g, w, h) {
+    const fmax = FMAX[this.bars] || 22000;
+    g.fillStyle = 'rgba(0,0,0,0.6)';
+    g.fillRect(0, h - AXIS_H, w, AXIS_H);
+    g.font = '12px sans-serif';
+    g.textBaseline = 'middle';
+    g.fillStyle = '#fff';
+    g.strokeStyle = '#fff';
+    let lastEnd = -Infinity;
+    for (const f of TICKS) {
+      if (f > fmax) break;
+      const x = (Math.log(f / FMIN) / Math.log(fmax / FMIN)) * w;
+      const label = f >= 1000 ? f / 1000 + 'k' : String(f);
+      const tw = g.measureText(label).width;
+      let lx = Math.min(Math.max(x - tw / 2, 2), w - tw - 2);
+      if (lx < lastEnd + 6) continue;
+      g.beginPath(); g.moveTo(x, h - AXIS_H); g.lineTo(x, h - AXIS_H + 4); g.stroke();
+      g.fillText(label, lx, h - AXIS_H / 2 + 2);
+      lastEnd = lx + tw;
+    }
+    const hz = 'Hz';
+    g.fillText(hz, w - g.measureText(hz).width - 2, h - AXIS_H - 8);
   }
 }
