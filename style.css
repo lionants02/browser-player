@@ -1,0 +1,16 @@
+body { margin: 0; font-family: sans-serif; background: #0b1020; color: #eee; }
+#spectrum { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: none; }
+#app { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 12px; }
+#title { font-size: 1.4em; font-weight: bold; word-break: break-all; }
+#meta { color: #9cf; margin: 4px 0; }
+#url { color: #999; font-size: 0.8em; word-break: break-all; }
+#warn { background: #7a4b00; color: #fff; padding: 6px; margin-top: 6px; }
+#video-box video { max-width: 100%; max-height: 60vh; background: #000; display: block; margin: 8px auto; }
+section { margin: 10px 0; }
+#controls, #options, #add { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+#seek { flex: 1; min-width: 120px; }
+#add-url { flex: 1; min-width: 200px; }
+button { cursor: pointer; }
+#playlist { padding-left: 24px; background: rgba(0, 0, 0, 0.45); }
+#playlist li { cursor: pointer; padding: 3px; word-break: break-all; }
+#playlist li.cur { background: rgba(80, 140, 255, 0.45); font-weight: bold; }
