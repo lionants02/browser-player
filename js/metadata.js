@@ -22,6 +22,12 @@ async function fetchHead(url) {
     got += value.length;
   }
   ctrl.abort();
+  if (!total) { // Content-Range ไม่ถูก expose ผ่าน CORS → ลอง HEAD (Content-Length เป็น CORS-safelisted)
+    try {
+      const h = await fetch(url, { method: 'HEAD' });
+      total = +h.headers.get('Content-Length') || null;
+    } catch { /* ignore */ }
+  }
   return { blob: new Blob(chunks, { type: res.headers.get('Content-Type') || '' }), total };
 }
 
@@ -38,7 +44,11 @@ export async function readMetadata(source) {
     artist: md.common?.artist || null,
     codec: f.codec || null,
     container: f.container || null,
-    bitrate: f.bitrate ? Math.round(f.bitrate / 1000) : null,
+    // lossless: bitrate จาก music-metadata คำนวณจากขนาด blob หัวไฟล์ (ผิด) → ใช้ขนาดไฟล์จริง/duration แทน
+    bitrate: f.lossless && total && f.duration
+      ? Math.round((total * 8) / f.duration / 1000)
+      : f.lossless ? null // คำนวณไม่ได้ → ให้ main.js ใช้ total/duration ของ media แทน
+      : f.bitrate ? Math.round(f.bitrate / 1000) : null,
     sampleRate: f.sampleRate || null,
     duration: f.duration || null,
     total,
