@@ -24,6 +24,8 @@
 index.html?file=https%3A%2F%2Fexample.com%2Fa.mp3&s-spec=on&s-bars=80
 index.html?list=https%3A%2F%2Fexample.com%2Fplay.m3u&file=https%3A%2F%2Fexample.com%2Fb.flac
 ```
+ตัวอย่าง URL:  
+[https://lionants02.github.io/browser-player/?s-spec=on&file=https%3A%2F%2Fdn710003.ca.archive.org%2F0%2Fitems%2Fragnarok-online-music-collection%2F%255B01%255D%2520Official%2F2006.06.02%2520-%2520The%2520memory%2520of%2520RAGNAROK%2520%255BFLAC%255D%2520%257BJIDA-8759~60%257D%2FDisc%25201%2F02.%2520Theme%2520of%2520Prontera.flac](https://lionants02.github.io/browser-player/?s-spec=on&file=https%3A%2F%2Fdn710003.ca.archive.org%2F0%2Fitems%2Fragnarok-online-music-collection%2F%255B01%255D%2520Official%2F2006.06.02%2520-%2520The%2520memory%2520of%2520RAGNAROK%2520%255BFLAC%255D%2520%257BJIDA-8759~60%257D%2FDisc%25201%2F02.%2520Theme%2520of%2520Prontera.flac)
 
 ถ้าเปิดโดยไม่มี query string จะมีช่องกรอก URL (รองรับ URL `.m3u` ด้วย) และปุ่มเลือกไฟล์ในเครื่อง
 
